@@ -1,0 +1,63 @@
+.sapMPageBgSolid {
+    background-color: #fff;
+}
+.textBlue{
+    color: #2b609a;
+    font-weight: bold;
+}
+.customPanel header{
+    background: #eaeaea
+}
+.customPanel .sapMPanelContent {
+    background: #f3f3f3
+}
+.customPanel {
+    margin-top: 15px;
+}
+.right{
+    float: right;
+}
+.sapMListTbl th {
+    background: #95c5fa;
+}
+.sapMListTbl th .sapMLabel {
+    color: black;
+}
+.CustomDialog .sapMDialogTitle {
+    color: #2b609a !important;
+    font-weight: bold;
+}
+.CustomDialog.sapMDialog{
+    width : 90%;
+}
+.sapMInputBaseDisabled .sapMInputBaseInner {
+    background: #dad8d8;
+}
+
+.customTable .sapMListTbl th {
+    background-color: #96c6fb;
+}
+
+.customTable .sapMListTblNavCol>.sapMLIBImgNav {
+    display: none;
+}
+
+.customTable tr:nth-child(odd) {
+	background-color: #e9f1fa;
+}
+
+.customTable tr:nth-child(odd):hover {
+	background-color: #f0f0f0;
+}
+
+.customTable .sapMListTblCell {
+    padding-left: 5px;
+    padding-right: 0px;
+}
+.colorTeal{
+	color:teal !important;
+
+}
+.fontWGti{
+	font-weight:900 !important;
+}

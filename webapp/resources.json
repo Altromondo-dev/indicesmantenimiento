@@ -1,0 +1,211 @@
+{
+    "resources": [
+        {
+            "name": "Component-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "Component-preload.js",
+            "merged": true
+        },
+        {
+            "name": "Component.js"
+        },
+        {
+            "name": "controller/Main-dbg-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/Main-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/Main.controller.js"
+        },
+        {
+            "name": "controller/View1-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/View1.controller.js"
+        },
+        {
+            "name": "css/style-dbg-dbg.css",
+            "isDebug": true
+        },
+        {
+            "name": "css/style-dbg.css",
+            "isDebug": true
+        },
+        {
+            "name": "css/style.css"
+        },
+        {
+            "name": "di.code-validation.core_issues.json"
+        },
+        {
+            "name": "extended_runnable_file.html"
+        },
+        {
+            "name": "i18n/i18n.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "index.html"
+        },
+        {
+            "name": "manifest.json"
+        },
+        {
+            "name": "mock/mock.json"
+        },
+        {
+            "name": "model/models-dbg-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "model/models-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "model/models.js"
+        },
+        {
+            "name": "neo-app.json"
+        },
+        {
+            "name": "services/DistritoService-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/DistritoService.js"
+        },
+        {
+            "name": "services/EquiposService-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/EquiposService.js"
+        },
+        {
+            "name": "services/Estaciones-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/Estaciones.js"
+        },
+        {
+            "name": "services/ExtremosServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/ExtremosServices.js"
+        },
+        {
+            "name": "services/MantenimientoServices-dbg-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/MantenimientoServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/MantenimientoServices.js"
+        },
+        {
+            "name": "services/Novedades-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/Novedades.js"
+        },
+        {
+            "name": "services/NovedadesServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/NovedadesServices.js"
+        },
+        {
+            "name": "services/RegionService-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/RegionService.js"
+        },
+        {
+            "name": "services/TiposService-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/TiposService.js"
+        },
+        {
+            "name": "services/UbicacionesService-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/UbicacionesService.js"
+        },
+        {
+            "name": "services/oDataService-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/oDataService.js"
+        },
+        {
+            "name": "view/Forms/AdditionalSearch-dbg.fragment.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Forms/AdditionalSearch.fragment.js"
+        },
+        {
+            "name": "view/Forms/LineFailure-dbg.fragment.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Forms/LineFailure.fragment.js"
+        },
+        {
+            "name": "view/Forms/LinesUnavailability-dbg.fragment.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Forms/LinesUnavailability.fragment.js"
+        },
+        {
+            "name": "view/Forms/TransformersDisconnection-dbg.fragment.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Forms/TransformersDisconnection.fragment.js"
+        },
+        {
+            "name": "view/Forms/test-dbg.fragment.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Forms/test.fragment.js"
+        },
+        {
+            "name": "view/Main-dbg-dbg.view.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Main-dbg.view.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Main.view.js"
+        },
+        {
+            "name": "view/View1-dbg.view.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/View1.view.js"
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "application": {
+        "id": "",
+        "title": "transener.indiceMantenimiento.indiceMantenimiento",
+        "type": "SAP_UI5_Component",
+        "componentUrl": "/",
+        "appUrl": "#indiceMantenimiento-Display",
+        "navigationComponentName": "transener.indiceMantenimiento",
+        "intentSemanticObject": "indiceMantenimiento",
+        "intentAction": "Display",
+        "html5ApplicationName": "indicemantenimiento",
+        "HCPParentApplicationName": ""
+    },
+    "assignment": {
+        "groups": [
+            "eadb2b63-d2ac-4b8e-ab06-b3adc53eb7af-1524183660487"
+        ],
+        "contentPackages": [
+            "8c3865ba-3a9d-4937-89d0-a0d6edab541b-1524180903175"
+        ],
+        "categories": []
+    },
+    "tile": {
+        "type": "StaticTile",
+        "title": "Indices de Mantenimiento",
+        "subtitle": "",
+        "searchKeywords": "Indices de Mantenimiento,",
+        "displayIconUrl": "sap-icon://kpi-corporate-performance",
+        "displayInfoText": "",
+        "size": "1x1",
+        "serviceURL": "",
+        "refreshInterval": ""
+    }
+}
