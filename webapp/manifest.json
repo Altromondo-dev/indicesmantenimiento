@@ -16,15 +16,6 @@
     },
     "crossNavigation": {
       "inbounds": {
-        "indicemantenimiento-Display": {
-          "semanticObject": "indicemantenimiento",
-          "action": "Display",
-          "title": "{{flpTitle}}",
-          "signature": {
-            "parameters": {},
-            "additionalParameters": "allowed"
-          }
-        },
         "IndiceMantenimiento-Display": {
           "semanticObject": "IndiceMantenimiento",
           "action": "Display",
