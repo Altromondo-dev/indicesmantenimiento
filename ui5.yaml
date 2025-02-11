@@ -18,10 +18,6 @@ server:
             url: http://sapdes.transx.net:8632
             client: "200"
             pathPrefix: /
-          - path: /destinations/IndicesFiles
-            destination: IndicesFiles
-            url: ""
-            pathPrefix: /
         ui5:
           path:
             - /resources

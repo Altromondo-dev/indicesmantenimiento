@@ -11,6 +11,14 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 			footer: new sap.m.Bar({
 				contentRight: [
 					new sap.m.Button({
+						id: oController.createId("saveButton"),
+						icon: "sap-icon://save",
+						visible: false,
+						type: sap.m.ButtonType.Emphasized,
+						text: "{i18n>Guardar}",
+						press: [oController.onSave, oController]
+					}).addStyleClass("sapUiTinyMarginEnd"),
+					new sap.m.Button({
 						icon: "sap-icon://customize",
 						type: sap.m.ButtonType.Emphasized,
 						text: "{i18n>Parameters}",
@@ -505,6 +513,13 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 						new sap.m.Column({
 							header: [
 								new sap.m.Text({
+									text: "Mto. Programado"
+								})
+							]
+						}),
+						new sap.m.Column({
+							header: [
+								new sap.m.Text({
 									text: ""
 								})
 							]
@@ -537,7 +552,7 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 							parts: [{ path:"Mantenimiento>Estado" }],
 							formatter: function (Estado) {
 								if(Estado == "GNI"){
-	                                 this.addStyleClass("StatusGNI");
+									 this.addStyleClass("StatusGNI");
 								}
 							return true;
 							}
@@ -550,12 +565,12 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 							}),
 							new sap.m.Text({
 								text: "{Mantenimiento>Equnr}"
-									/*{
-										parts: [{path: "Mantenimiento>CodigoEquipo"}],
-										formatter: function (CodigoEquipo) {
-											return oController.getEquipo(CodigoEquipo);
-										}
-									}*/
+								/*{
+									parts: [{path: "Mantenimiento>CodigoEquipo"}],
+									formatter: function (CodigoEquipo) {
+										return oController.getEquipo(CodigoEquipo);
+									}
+								}*/
 							}),
 							//UNO
 
@@ -583,15 +598,15 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 							new sap.m.Text({
 								text: {
 									parts: [{
-											path: "Mantenimiento>Estado",
-										}]
-										//formatter:oController.gniState
+										path: "Mantenimiento>Estado",
+									}]
+									//formatter:oController.gniState
 								}
 
 							}).addStyleClass("fontWGti"),
 							new sap.m.Text({
 								text: "{= ${Mantenimiento>Fallalat} ? 'Si' : 'No' }"
-									// text: "{Mantenimiento>Observ}"
+								// text: "{Mantenimiento>Observ}"
 
 							}).addStyleClass("pad-Num"),
 							new sap.m.Text({
@@ -644,8 +659,18 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 								visible: "{visibleColumnFa>/visible}"
 
 							}),
+							new sap.m.CheckBox({
+								// enabled: "{= !${Mantenimiento>Realizomantenimiento} }",
+								selected: { // "{NewMant>/Realizomantenimiento}",
+									parts: [{
+										path: "Mantenimiento>Realizomantenimiento"
+									}],
+									formatter: oController.formatCheck
+								},
+								select: [oController.onMtoCheckSelected, oController]
+							}).addStyleClass("textBlue"),
 							new sap.ui.core.Icon({
-								id:"lala",
+								id: "lala",
 								src: "sap-icon://edit",
 								press: [oController.onEditMant, oController]
 							}).addStyleClass("textBlue")
