@@ -466,12 +466,8 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																	layoutData: new sap.ui.layout.GridData({
 																		span: "L12 M12 S12"
 																	}),
-																	selected: { 
-																		parts: [{
-																			path: "NewMant>/Realizomantenimiento"
-																		}],
+																	selected: "{NewMant>/Realizomantenimiento}"
 																	//	formatter: oController.formatCheck
-																	},
 																	//select: oController.onMtoCheckSelected
 
 																	//path:"{NewMant>/Realizomantenimiento}",

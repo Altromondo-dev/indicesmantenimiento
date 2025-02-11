@@ -877,6 +877,7 @@ sap.ui.define([
 			//Copiar objeto para que los cambios no tomen efecto si se cancela el dialogo
 			var Mantenimiento = Object.assign({}, oEvent.getSource().getParent().getBindingContext("Mantenimiento").getObject());
 			//var mantRe =Mantenimiento.Recierre;
+			console.log(Mantenimiento)
 			//console.log(mantRe);
 			//Construi una funcion para recierre
 			//this.enabledEmpresa(sessionStorage.getItem("empresa"));
@@ -954,12 +955,20 @@ sap.ui.define([
 			this.dialog.setModel(i18nModel, "i18n");
 
 			//Begin FN
-			if (Mantenimiento.Realizomantenimiento == "S") {
+			// if (Mantenimiento.Realizomantenimiento == "S") {
+			// 	Mantenimiento.Realizomantenimiento = true
+			// };
+			// if (Mantenimiento.Realizomantenimiento == "N") {
+			// 	Mantenimiento.Realizomantenimiento = false
+			// };
+				if (Mantenimiento.Realizomantenimiento == "S") {
 				Mantenimiento.Realizomantenimiento = true
 			};
 			if (Mantenimiento.Realizomantenimiento == "N") {
 				Mantenimiento.Realizomantenimiento = false
 			};
+			
+			
 			if (Mantenimiento.Fallalat == "S") {
 				Mantenimiento.Fallalat = true
 			};
@@ -2136,9 +2145,10 @@ sap.ui.define([
 				});
 			}
 			oButton.setVisible(this.SelectedArray.length > 0);
-			console.log("SelectedArray:", this.SelectedArray);
-			//this.getModel("NewMant").setProperty(oEvent.getSource().mBindingInfos.selected.binding.sPath, bSelected);
+		
+		
 		},
+		
 		onSave: async function () {
 			try {
 
