@@ -462,7 +462,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 
 																// })
 																new sap.m.CheckBox({
-																	text: "{i18n>mantenimientoProg}",
+																	text: "{i18n>RealizMantenimiento}",
 																	layoutData: new sap.ui.layout.GridData({
 																		span: "L12 M12 S12"
 																	}),

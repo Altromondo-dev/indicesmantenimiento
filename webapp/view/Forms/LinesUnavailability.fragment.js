@@ -438,7 +438,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 																	displayFormat: "HH:mm"
 																}),
 																new sap.m.CheckBox({
-																	text: "Se realizo mantenimiento",
+																	text: "{i18n>RealizMantenimiento}",
 																	layoutData: new sap.ui.layout.GridData({
 																		span: "L12 M12 S12"
 																	}),
