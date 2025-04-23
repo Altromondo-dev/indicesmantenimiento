@@ -127,10 +127,19 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LineFailure", {
 																					enabled: false
 																				}),
 
-																				new sap.m.Input({
-																					value: "{EquiposJsonModel>/0/Descripcion}",
-																					enabled: false
-																				}),
+																				new sap.m.ComboBox({
+																					items: {
+																						path: "EquiposJsonModel>/Equipos",
+																						template: new sap.ui.core.Item({
+																							key: "{EquiposJsonModel>Codigo}",
+																							text: "{EquiposJsonModel>Descripcion}"
+																						})
+																					},
+																					selectedKey: "{NewMant>/Equnr}",
+																					enabled: false,
+																					showButton: false,
+																				}
+																				)
 																			]
 																		})
 																	]

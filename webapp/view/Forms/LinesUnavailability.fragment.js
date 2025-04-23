@@ -125,14 +125,20 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 																					}),
 																					value: "{NewMant>/Equnr}",
 																					enabled: false
-																				})
-																				// new sap.m.Input({
-																				// 	layoutData: new sap.ui.layout.form.GridElementData({
-																				// 		hCells: "9"
-																				// 	}),
-																				// 	value: "{NewMant>/EquipoDescripcion}",
-																				// 	enabled: false
-																				// })
+																				}),
+																				new sap.m.ComboBox({
+																					items: {
+																						path: "EquiposJsonModel>/Equipos",
+																						template: new sap.ui.core.Item({
+																							key: "{EquiposJsonModel>Codigo}",
+																							text: "{EquiposJsonModel>Descripcion}"
+																						})
+																					},
+																					selectedKey: "{NewMant>/Equnr}",
+																					enabled: false,
+																					showButton: false,
+																				}
+																				)
 																			]
 																		})
 																	]
@@ -283,22 +289,27 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 																	formElements: [
 																		new sap.ui.layout.form.FormElement({
 																			label: new sap.m.Label({
-																				text: "Motivo"
+																				text: "Motivo",
+																				layoutData: new sap.ui.layout.form.GridElementData({
+																					hCells: "3"
+																				})
 																			}),
 																			fields: [
 																				new sap.m.Input({
 																					enabled: false,
 																					value: "{NewMant>/CodMotivo}"
-																				}), new sap.m.ComboBox({
+																				}),
+																				new sap.m.ComboBox({
 																					items: {
-																						path: "MotivosJsonModel>/",
+																						path: "MotivosJsonModel>/Motivos",
 																						template: new sap.ui.core.Item({
 																							key: "{MotivosJsonModel>CodigoMotivo}",
 																							text: "{MotivosJsonModel>DescMotivo}"
 																						})
 																					},
 																					selectedKey: "{NewMant>/CodMotivo}",
-																					editable: false
+																					showButton: false,
+																					enabled: false
 																				}),
 																			]
 																		}),
@@ -1239,7 +1250,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 													]
 												}),
 												new sap.ui.layout.form.FormElement({
-													visible: "{= ${NewMant>/Motivomtto} === '006' }",
+													visible: "{= ${NewMant>/Motivomtto} === '006 - Protecciones' }",
 													label: new sap.m.Label({
 														text: "SubMotivo"
 													}),
@@ -1281,12 +1292,13 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 																formatter: oController.splitId
 															}
 														}),
+														// 
 														new sap.m.Select({
 															items: {
-																path: "Causas>/Causas",
+																path: "CausasDialog>/Causas",
 																template: new sap.ui.core.Item({
-																	key: "{Causas>Idcausa} - {Causas>Descrip}",
-																	text: "{Causas>Descrip}"
+																	key: "{CausasDialog>Idcausa}",
+																	text: "{CausasDialog>Descrip}"
 																})
 															},
 															selectedKey: "{NewMant>/Idcausa}"
@@ -1321,7 +1333,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 														new sap.m.CheckBox({
 															text: "Caida de estructuras",
 															wrapping: true,
-															selected: "{NewMant>/Caidaestructuras}"
+															selected: "{!NewMant>/Caidaestructuras}"
 														})
 													]
 												}),

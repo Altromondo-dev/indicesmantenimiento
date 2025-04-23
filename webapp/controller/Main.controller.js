@@ -4,7 +4,6 @@ sap.ui.define([
 	"transener/indiceMantenimiento/services/NovedadesServices",
 	"transener/indiceMantenimiento/services/TiposService",
 	"transener/indiceMantenimiento/services/Novedades",
-	"transener/indiceMantenimiento/services/EquiposService",
 	"transener/indiceMantenimiento/services/UbicacionesService",
 	"transener/indiceMantenimiento/services/Estaciones",
 	"transener/indiceMantenimiento/services/oDataService",
@@ -12,10 +11,12 @@ sap.ui.define([
 	"transener/indiceMantenimiento/services/DistritoService",
 	"transener/indiceMantenimiento/services/LicenciaService",
 	"transener/indiceMantenimiento/services/OrdenesServices",
+	"transener/indiceMantenimiento/services/EquiposNsService",
+	"transener/indiceMantenimiento/services/MotivosNsService",
 	"transener/indiceMantenimiento/utils/ModelHelper"
-], function (Controller, Fragment, NovedadesServices, TiposService, Novedades, EquiposService, UbicacionesService, Estaciones,
+], function (Controller, Fragment, NovedadesServices, TiposService, Novedades, UbicacionesService, Estaciones,
 	oDataService,
-	ExtremosServices, DistritoService, LicenciaService, OrdenesService, ModelHelper) {
+	ExtremosServices, DistritoService, LicenciaService, OrdenesService, EquiposNsService, MotivosNsService, ModelHelper) {
 	"use strict";
 
 	return Controller.extend("transener.indiceMantenimiento.controller.Main", {
@@ -92,58 +93,29 @@ sap.ui.define([
 				DescripSubMotivo: "No actuó ante el requerimiento(subactuó)"
 			},]), "SubMotivos")
 
-			this.getModel("GruposEquipos"); //crea el modelo
-			this.getModel("Motivos"); //crea el modelo
-			this.getModel("Causas"); //crea el modelo
-			this.getModel("Filters"); //crea el modelo
-			this.getModel("ExtremosModel"); //crea el modelo
+			this.getModel("GruposEquipos");
+			this.getModel("Motivos");
+			this.getModel("Causas")
+			this.getModel("CausasDialog")
+			this.getModel("Filters");
+			this.getModel("ExtremosModel");
+			this.getModel("EquiposJsonModel")
+			this.getModel("MotivosJsonModel")
 
 		},
 		afterEmpresa: function () {
-			//this.callBack = function () {
 
 			this.getLinePrueba(this.society);
-			//comentado
-			this.loadNovedadesModel();
-
 			this.LoadMotivosFallaModel();
-			//};
 			this.LoadTiposModel();
 			this.LoadNovedadesModel();
+			this.LoadTipoNovedadesModel();
 			this.LoadUbicacionModel();
-			//this.LoadEquiposModel();
 			this.loadPropiedadesExtremos();
 			this.LoadRegionesModel();
 			this.LoadGruposEquipos();
 
 		},
-		// loadSociety: function () {
-		// 	var that = this;
-		// 	var oModeld = oDataService.getModel();
-		// 	oModeld.read("/EmpresaUsuarioSet", {
-		// 		// urlParameters: {
-		// 		// 	$expand: "TurnoUsuarioSet"
-		// 		// },
-		// 		//filters: filters,ty
-		// 		success: function (data) {
-
-		// 			var empresa = data.results[0].Empresa;
-
-		// 			if (empresa == 999) {
-		// 				that.InitSociety();
-		// 			} else {
-
-		// 				//that.InitSociety();
-		// 				that.society = empresa;
-		// 				that.afterEmpresa();
-		// 			}
-		// 		},
-		// 		error: function (err) {
-		// 			//do something;
-		// 		}
-		// 	});
-		// },
-
 		loadSociety: async function () {
 			const that = this;
 			let oBusyDialog = that.crearDialogoBusy();
@@ -177,69 +149,6 @@ sap.ui.define([
 				that.cerrarDialogoBusy(oBusyDialog);
 			}
 		},
-
-		// InitSociety: function () {
-		// 	if (sessionStorage.getItem("empresa") == null || performance.navigation.type != 0) {
-		// 		var fechaComp = 1;
-
-		// 		//console.log(fechaComp);
-		// 		this.dialogSociety = new sap.m.Dialog({
-		// 			type: sap.m.DialogType.Message,
-		// 			title: "Selección de Empresa",
-		// 			escapeHandler: function (oPromise) {
-		// 				oPromise.reject();
-		// 				//console.log(oPromise);
-		// 			},
-		// 			content: [
-		// 				new sap.m.VBox({
-		// 					items: [
-		// 						new sap.m.Label({
-		// 							text: "Debe seleccionar la empresa:"
-		// 						}),
-		// 						new sap.m.Select({
-		// 							change: [this.ValidateCombo, this],
-		// 							selectedKey: "{Society>/Code}",
-		// 							items: [
-		// 								new sap.ui.core.Item({
-		// 									key: "",
-		// 									text: "Elija Uno"
-		// 								}),
-		// 								new sap.ui.core.Item({
-		// 									key: "100",
-		// 									text: "TRANSENER S.A."
-		// 								}),
-		// 								new sap.ui.core.Item({
-		// 									key: "300",
-		// 									text: "TRANSBA S.A."
-		// 								})
-		// 							]
-		// 						})
-		// 					]
-		// 				})
-
-		// 			],
-		// 			buttons: [
-		// 				new sap.m.Button({
-		// 					icon: "sap-icon://save",
-		// 					type: sap.m.ButtonType.Emphasized,
-		// 					text: "Guardar",
-		// 					press: [this.onSelectedSociety, this]
-		// 				})
-		// 			]
-		// 		});
-		// 		//CAMBIOS EZE
-		// 		//this.afterEmpresa();
-
-		// 	} else {
-		// 		this.society = sessionStorage.getItem("empresa");
-		// 		var fechaComp = 0;
-		// 		this.afterEmpresa();
-
-		// 	}
-		// 	var oModel = new sap.ui.model.json.JSONModel();
-		// 	this.dialogSociety.setModel(oModel, "Society");
-		// 	this.dialogSociety.open();
-		// },
 		InitSociety: function () {
 			var oNavigation = performance.getEntriesByType("navigation")[0];
 			if (!sessionStorage.getItem("empresa") || (oNavigation && oNavigation.type !== "reload")) {
@@ -541,6 +450,9 @@ sap.ui.define([
 				});
 			}
 			var oModel = this.getModel(model);
+			ModelHelper.getModel("CausasDialog").setData({
+				Causas: Causas
+			})
 			oModel.setData({
 				Causas: Causas
 			});
@@ -629,16 +541,8 @@ sap.ui.define([
 			return "";
 		},
 
-		// loadNovedadesModel: function () {
-		// 	var filters = [];
-		// 	filters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, this.society));
-		// 	NovedadesServices.LoadNovedades(
-		// 		jQuery.proxy(this.onSuccessCallback, this),
-		// 		jQuery.proxy(this.onErrorCallback, this),
-		// 		filters
-		// 	);
-		// },
-		loadNovedadesModel: function () {
+	
+		LoadNovedadesModel: function () {
 			let that = this;
 			var filters = [];
 			let arregloPromesas = [];
@@ -814,7 +718,7 @@ sap.ui.define([
 				jQuery.proxy(this.onErrorCallback, this)
 			);
 		},
-		LoadNovedadesModel: function () {
+		LoadTipoNovedadesModel: function () {
 			Novedades._getNovedades(
 				jQuery.proxy(this.onSuccessCallbackNovedades, this),
 				jQuery.proxy(this.onErrorCallback, this)
@@ -835,15 +739,7 @@ sap.ui.define([
 				Novedades: Novs
 			});
 			this.getView().setModel(oModel, "Novedades");
-		},
-
-		LoadEquiposModel: function () {
-			EquiposService._getEquipos(
-				jQuery.proxy(this.onSuccessCallbackEquipos, this),
-				jQuery.proxy(this.onErrorCallback, this)
-			);
-		},
-		onSuccessCallbackEquipos: function (data) {
+		},		onSuccessCallbackEquipos: function (data) {
 			var Equipos = data.results;
 			var oModel = new sap.ui.model.json.JSONModel();
 			oModel.setData({
@@ -871,7 +767,7 @@ sap.ui.define([
 		},
 		onErrorCallback: function () { },
 
-		onEditMant: function (oEvent) {
+		onEditMant: async function (oEvent) {
 
 			var grupo;
 			//Copiar objeto para que los cambios no tomen efecto si se cancela el dialogo
@@ -885,24 +781,21 @@ sap.ui.define([
 			this.enabledEmpresa(Mantenimiento.Empresa);
 			this.selectIconTab(Mantenimiento.Recierre);
 
+			await EquiposNsService.loadEquipos(Mantenimiento.CodTipo, Mantenimiento.Equnr, null, Mantenimiento.Empresa)
+			await MotivosNsService.loadModel(Mantenimiento.CodNovedad, Mantenimiento.Empresa)
+
 			OrdenesService.loadOrdenes(Mantenimiento.Empresa, Mantenimiento.Region);
 			LicenciaService.loadList(Mantenimiento.Empresa, Mantenimiento.IdNovedad)
 			this.setNavigationPropertiesData(Mantenimiento)
-			if (Mantenimiento.Idcausa) {
-				Mantenimiento.Idcausa = Mantenimiento.Idcausa + " - " + Mantenimiento.DescCausa;
-			}
+
 
 			if (Mantenimiento.Cantidadtorrescaidas > 0) {
-				Mantenimiento.caidaEstructura = true
+				Mantenimiento.Caidaestructuras = true
 			}
 			//Gotelli puso una magia.
 
 			if (Mantenimiento.Motivomtto) {
 				Mantenimiento.Motivomtto = Mantenimiento.Motivomtto + " - " + Mantenimiento.DescMotivo;
-			}
-
-			if (Mantenimiento.Idcausa) {
-				Mantenimiento.Idcausa = Mantenimiento.Idcausa + " - " + Mantenimiento.DescCausa;
 			}
 
 			var descTipo = this.getTipoEquipo(Mantenimiento.CodTipo);
@@ -944,13 +837,6 @@ sap.ui.define([
 				this.loadDistritosModel(Mantenimiento.Region);
 			}
 
-			// var jsonModelExtremosSelect = new sap.ui.model.json.JSONModel();
-			// jsonModelExtremosSelect.setData({
-			// 	extremoASelected: "",
-			// 	extremoBSelected: ""
-			// });
-			// var lala= this.getView().byId("lala");
-			// console.log(lala);
 			var i18nModel = this.getView().getModel("i18n");
 			this.dialog.setModel(i18nModel, "i18n");
 
@@ -961,14 +847,14 @@ sap.ui.define([
 			// if (Mantenimiento.Realizomantenimiento == "N") {
 			// 	Mantenimiento.Realizomantenimiento = false
 			// };
-				if (Mantenimiento.Realizomantenimiento == "S") {
+			if (Mantenimiento.Realizomantenimiento == "S") {
 				Mantenimiento.Realizomantenimiento = true
 			};
 			if (Mantenimiento.Realizomantenimiento == "N") {
 				Mantenimiento.Realizomantenimiento = false
 			};
-			
-			
+
+
 			if (Mantenimiento.Fallalat == "S") {
 				Mantenimiento.Fallalat = true
 			};
@@ -1005,24 +891,15 @@ sap.ui.define([
 			oModel.setData(Mantenimiento);
 			this.dialog.setModel(oModel, "NewMant");
 
-			//this.getEquipoEdit(Mantenimiento.Estacion, Mantenimiento.Equnr, oModel);
-			/*var EquiposModel = this.getView().getModel("Equipos");
-			this.dialog.setModel(EquiposModel, "Equipos");*/
-			var RegionesModel = this.getView().getModel("Regiones");
-			this.dialog.setModel(RegionesModel, "Regiones");
-			//var MotivosModel = this.getModel("Motivos");
+		
+			this.dialog.setModel(this.getModel("Regiones"), "Regiones");
 			this.dialog.setModel(this.getModel("MotivosDialog"), "Motivos");
-			//var CausasModel = this.getModel("Causas");
-			this.dialog.setModel(this.getModel("CausasDialog"), "Causas");
-			var GruposModel = this.getModel("Grupos");
-			this.dialog.setModel(GruposModel, "Grupos");
-			var MotivosFalla = this.getModel("MotivosFalla");
-			this.dialog.setModel(MotivosFalla, "MotivosFalla");
-			var ExtremosModel = this.getModel("ExtremosModel");
-
+			this.dialog.setModel(this.getModel("MotivosJsonModel"), "MotivosNS");
+			this.dialog.setModel(this.getModel("CausasDialog"), "CausasDialog");
+			this.dialog.setModel(this.getModel("Grupos"), "Grupos");
+			this.dialog.setModel(this.getModel("MotivosFalla"), "MotivosFalla");
 			this.dialog.setModel(this.getModel("Distritos"), "Distritos");
-
-			this.dialog.setModel(ExtremosModel, "ExtremosModel");
+			this.dialog.setModel(this.getModel("ExtremosModel"), "ExtremosModel");
 
 			this.dialog.open();
 
@@ -1086,6 +963,16 @@ sap.ui.define([
 				return element.Tipo === tipo;
 			}).Grupo;
 		},
+		getDescripcionPorCodigo: function (sCodigo) {
+			var oEquiposModel = ModelHelper.getModel("EquiposJsonModel");
+			var aEquipos = oEquiposModel.getProperty("/Equipos");
+
+			var oEquipo = aEquipos.find(function (item) {
+				return item.Codigo === sCodigo;
+			});
+
+			return oEquipo ? oEquipo.Descripcion : null;
+		},
 
 		crearDialogoBusy: function () {
 			let oDialogoBusy = new sap.m.BusyDialog({
@@ -1131,6 +1018,7 @@ sap.ui.define([
 			mantenimiento.Faltarecierre = mantenimiento.Faltarecierre ? "S" : "N";
 			//mantenimiento.Recierre = mantenimiento.Recierre ? "S" : "N";
 			mantenimiento.Faltarecierre = mantenimiento.Faltarecierre ? "S" : "N";
+
 			mantenimiento.Fallalat = mantenimiento.Fallalat ? "S" : "N";
 			mantenimiento.Regulado = mantenimiento.Regulado ? "S" : "N";
 			mantenimiento.Exclcalcindice = mantenimiento.Exclcalcindice ? "S" : "N";
@@ -1154,7 +1042,7 @@ sap.ui.define([
 			}
 
 			if (mantenimiento.Idcausa) {
-				[mantenimiento.Idcausa, mantenimiento.DescCausa] = mantenimiento.Idcausa.split(" - ");
+				mantenimiento.DescCausa = this.getDescripcionPorId(mantenimiento.Idcausa)
 			}
 			if (mantenimiento.Motivomtto != "" && mantenimiento.Idcausa != "") {
 				mantenimiento.Estado = "GNI";
@@ -1176,11 +1064,20 @@ sap.ui.define([
 		},
 
 		onSuccessUpdateCallback: function (data) {
-			this.loadNovedadesModel();
+			this.LoadNovedadesModel();
 			this.dialog.close();
 
 		},
+		getDescripcionPorId: function (id) {
+			var oModel = ModelHelper.getModel("CausasDialog");
+			var aCausas = oModel.getProperty("/Causas");
 
+			var oCausa = aCausas.find(function (item) {
+				return item.Idcausa === id;
+			});
+
+			return oCausa ? oCausa.Descrip : "Descripción no encontrada";
+		},
 		selectIconTab: function (bSelected) {
 			//var bSelected = oEvent.getParameter('selected');
 			//if (bSelected == "undefined" || bSelected == false) {
@@ -1281,7 +1178,7 @@ sap.ui.define([
 			var that = this;
 			let oBusyDialog = that.crearDialogoBusy();
 			let oTable = that.getView().byId("oIndiceTable");
-			await that.loadNovedadesModel();
+			await that.LoadNovedadesModel();
 
 			// this.dialog.close();
 
@@ -2145,10 +2042,10 @@ sap.ui.define([
 				});
 			}
 			oButton.setVisible(this.SelectedArray.length > 0);
-		
-		
+
+
 		},
-		
+
 		onSave: async function () {
 			try {
 

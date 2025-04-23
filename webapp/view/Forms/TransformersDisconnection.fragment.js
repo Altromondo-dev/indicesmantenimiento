@@ -128,13 +128,20 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																					value: "{NewMant>/Equnr}",
 																					enabled: false
 																				}),
-																				// new sap.m.Input({
-																				// 	layoutData: new sap.ui.layout.form.GridElementData({
-																				// 		hCells: "9"
-																				// 	}),
-																				//     value: "{NewMant>/EquipoDescripcion}",
-																				//                                              enabled: false
-																				// })
+																				new sap.m.ComboBox({
+																					items: {
+																						path: "EquiposJsonModel>/Equipos",
+																						template: new sap.ui.core.Item({
+																							key: "{EquiposJsonModel>Codigo}",
+																							text: "{EquiposJsonModel>Descripcion}"
+																						})
+																					},
+																					selectedKey: "{NewMant>/Equnr}",
+																					enabled: false,
+																					showButton: false,
+																				}
+																				)
+
 																			]
 																		})
 																	]
@@ -313,14 +320,15 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																				}),
 																				new sap.m.ComboBox({
 																					items: {
-																						path: "MotivosJsonModel>/",
+																						path: "MotivosJsonModel>/Motivos",
 																						template: new sap.ui.core.Item({
 																							key: "{MotivosJsonModel>CodigoMotivo}",
 																							text: "{MotivosJsonModel>DescMotivo}"
 																						})
 																					},
 																					selectedKey: "{NewMant>/CodMotivo}",
-																					editable: false
+																					showButton: false,
+																					enabled: false
 																				}),
 																			]
 																		}),
@@ -1191,7 +1199,10 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 											formElements: [
 												new sap.ui.layout.form.FormElement({
 													label: new sap.m.Label({
-														text: "Motivo"
+														text: "Motivo",
+														layoutData: new sap.ui.layout.form.GridElementData({
+															hCells: "3"
+														})
 													}),
 													fields: [
 														new sap.m.Input({
@@ -1218,7 +1229,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 													]
 												}),
 												new sap.ui.layout.form.FormElement({
-													visible: "{= ${NewMant>/Motivomtto} === '006' }",
+													visible: "{= ${NewMant>/Motivomtto} === '003 - Protecciones' }",
 													label: new sap.m.Label({
 														text: "SubMotivo"
 													}),
@@ -1240,7 +1251,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																	text: "{SubMotivos>DescripSubMotivo}"
 																})
 															},
-															// selectedKey: "{NewMant>/idSubMotivo}"
+															 selectedKey: "{NewMant>/SubMotivo}"
 														})
 													]
 												}),
@@ -1261,10 +1272,10 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 														}),
 														new sap.m.Select({
 															items: {
-																path: "Causas>/Causas",
+																path: "CausasDialog>/Causas",
 																template: new sap.ui.core.Item({
-																	key: "{Causas>Idcausa} - {Causas>Descrip}",
-																	text: "{Causas>Descrip}"
+																	key: "{CausasDialog>Idcausa}",
+																	text: "{CausasDialog>Descrip}"
 																})
 															},
 															selectedKey: "{NewMant>/Idcausa}",
