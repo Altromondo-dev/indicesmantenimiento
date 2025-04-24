@@ -1240,7 +1240,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 															}),
 															enabled: false,
 															value: {
-																path: "SubMotivos>idSubMotivo",
+																path: "SubMotivos>SubMotivo",
 															}
 														}),
 														new sap.m.ComboBox({

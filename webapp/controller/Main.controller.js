@@ -101,6 +101,7 @@ sap.ui.define([
 			this.getModel("ExtremosModel");
 			this.getModel("EquiposJsonModel")
 			this.getModel("MotivosJsonModel")
+			this.getModel("MotivosFalla")
 
 		},
 		afterEmpresa: function () {
@@ -530,6 +531,9 @@ sap.ui.define([
 			oModel.setData({
 				MotivosFalla: MotivosFalla
 			});
+			ModelHelper.getModel("MotivosFalla").setData({
+				MotivosFalla: MotivosFalla
+			});
 			this.getView().setModel(oModel, "MotivosFalla");
 		},
 
@@ -541,7 +545,7 @@ sap.ui.define([
 			return "";
 		},
 
-	
+
 		LoadNovedadesModel: function () {
 			let that = this;
 			var filters = [];
@@ -739,7 +743,7 @@ sap.ui.define([
 				Novedades: Novs
 			});
 			this.getView().setModel(oModel, "Novedades");
-		},		onSuccessCallbackEquipos: function (data) {
+		}, onSuccessCallbackEquipos: function (data) {
 			var Equipos = data.results;
 			var oModel = new sap.ui.model.json.JSONModel();
 			oModel.setData({
@@ -891,7 +895,7 @@ sap.ui.define([
 			oModel.setData(Mantenimiento);
 			this.dialog.setModel(oModel, "NewMant");
 
-		
+
 			this.dialog.setModel(this.getModel("Regiones"), "Regiones");
 			this.dialog.setModel(this.getModel("MotivosDialog"), "Motivos");
 			this.dialog.setModel(this.getModel("MotivosJsonModel"), "MotivosNS");
@@ -1077,6 +1081,16 @@ sap.ui.define([
 			});
 
 			return oCausa ? oCausa.Descrip : "Descripción no encontrada";
+		},
+		getMotivoDescripcionPorId: function (id) {
+			var oModel = ModelHelper.getModel("MotivosFalla");
+			var aMotivos = oModel.getProperty("/MotivosFalla");
+
+			var oMotivo = aMotivos.find(function (item) {
+				return item.Valkey === id;
+			});
+
+			return oMotivo ? oMotivo.Valtext : "";
 		},
 		selectIconTab: function (bSelected) {
 			//var bSelected = oEvent.getParameter('selected');
@@ -1824,14 +1838,13 @@ sap.ui.define([
 		onErrorExtremos: function () { },
 
 		exportToExcel: function (data) {
-			//no me gusta hacer esto, pero es para salir del paso.
+
 			var contexts = this.getView().byId("oIndiceTable").getBinding("items").getCurrentContexts();
 
 			var mant = contexts.map(function (el) {
 				return el.getObject();
 			});
 
-			//var mant = this.getView().getModel("Mantenimiento").getData().Mantenimiento;
 			var csv = [];
 			var header = ["N° Nov.", "Equipo", "T. Nov.", "Fecha ", "Estado", "Falla en Linea", "Indisp.", "Inicio In", "Fin Indisp",
 				"Distrito", "Region", "Penaliza",
@@ -1839,11 +1852,11 @@ sap.ui.define([
 			];
 			csv.push(header.join(";"));
 			var that = this;
-			//csv.push("\n");
+
 
 			for (var i = 0; i < mant.length; i++) {
 				var oMant = mant[i];
-				//var that=this;
+
 				var cContent = [];
 				cContent.push(oMant["IdNovedad"]);
 				cContent.push(oMant["Equnr"]);
@@ -1852,19 +1865,19 @@ sap.ui.define([
 					var ee = that.formatDateTime(oMant["InicioNove"]);
 					cContent.push(ee);
 				}
-				//cContent.push(oMant["InicioNove"]);
+
 
 				cContent.push(oMant["Estado"]);
 				cContent.push(oMant["Fallalat"]);
 				cContent.push(oMant["GenIndisponibilidad"]);
-				//cContent.push(oMant["EntIndis"]);
+
 				if (oMant["EntIndis"]) {
 					var ea = that.formatDateTime(oMant["EntIndis"]);
 					cContent.push(ea);
 				} else {
 					cContent.push("");
 				}
-				//cContent.push(oMant["EntDispo"]);
+
 				if (oMant["EntDispo"]) {
 					var eo = that.formatDateTime(oMant["EntDispo"]);
 					cContent.push(eo);
@@ -1878,27 +1891,21 @@ sap.ui.define([
 
 				cContent.push(oMant["DescMotivo"]);
 				cContent.push(oMant["DescCausa"]);
-				cContent.push(oMant["Motivofalla"]);
-				//console.log(oMant["Motivofalla"]);
-				cContent.push(oMant["Observ"]);
-				cContent.push(oMant["Medidas"]);
+				cContent.push(this.getMotivoDescripcionPorId(oMant["Motivofalla"]));
 
-				//csv.push('\n');
+				var observaciones = oMant["Observ"] ? oMant["Observ"].replace(/\n/g, " - ") : "";
+				cContent.push(observaciones);
+
+				var medidas = oMant["Medidas"] ? oMant["Medidas"].replace(/\n/g, " - ") : "";
+				cContent.push(medidas);
+
 				if (oMant["CodNovedad"] != "C") {
 					csv.push(cContent.join(";"));
 				}
-
-				//console.log(csv);
-				//console.log(cContent);
-
 			}
-			//csv.push(cContent.join(";"));
-			//console.log(csv);
+
 			var csvContent = csv.join("\n");
-			/*csv.forEach(function (row) {
-				// let row =rowArray.join(" ");
-				//csvContent += row;
-			});*/
+
 			var blob = new Blob(['\ufeff' + csvContent], {
 				type: 'text/csv;charset=utf-8;'
 			});
@@ -1909,11 +1916,8 @@ sap.ui.define([
 			link.setAttribute("href", url);
 			link.setAttribute("download", "indices-mantenimiento.xls");
 
-			document.body.appendChild(link); // Required for FF
+			document.body.appendChild(link);
 			link.click();
-
-			//console.log('aca estan los items ');
-
 		},
 
 		formatRegion: function (regCode) {
