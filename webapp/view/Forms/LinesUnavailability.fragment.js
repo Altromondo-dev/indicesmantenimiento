@@ -1333,7 +1333,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 														new sap.m.CheckBox({
 															text: "Caida de estructuras",
 															wrapping: true,
-															selected: "{!NewMant>/Caidaestructuras}"
+															selected: "{NewMant>/Caidaestructuras}"
 														})
 													]
 												}),
