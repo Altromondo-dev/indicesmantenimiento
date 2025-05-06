@@ -1041,6 +1041,13 @@ sap.ui.define([
 				}
 			}
 
+
+			if (mantenimiento.Recierre && (mantenimiento.Finmtto === null || mantenimiento.Finmtto === undefined || mantenimiento.Finmtto === "")) {
+				mantenimiento.Finmtto = mantenimiento.Iniciomtto;
+			}
+			
+
+
 			if (mantenimiento.Motivomtto) {
 				[mantenimiento.Motivomtto, mantenimiento.DescMotivo] = mantenimiento.Motivomtto.split(" - ");
 			}
@@ -1074,14 +1081,22 @@ sap.ui.define([
 		},
 		getDescripcionPorId: function (id) {
 			var oModel = ModelHelper.getModel("CausasDialog");
+			if (!oModel) {
+				return "Modelo no disponible";
+			}
+		
 			var aCausas = oModel.getProperty("/Causas");
-
+			if (!Array.isArray(aCausas) || aCausas.length === 0) {
+				return "No hay causas disponibles";
+			}
+		
 			var oCausa = aCausas.find(function (item) {
 				return item.Idcausa === id;
 			});
-
+		
 			return oCausa ? oCausa.Descrip : "Descripción no encontrada";
 		},
+		
 		getMotivoDescripcionPorId: function (id) {
 			var oModel = ModelHelper.getModel("MotivosFalla");
 			var aMotivos = oModel.getProperty("/MotivosFalla");
