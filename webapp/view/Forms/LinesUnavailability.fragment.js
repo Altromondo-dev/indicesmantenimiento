@@ -457,7 +457,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 																		parts: [{
 																			path: "NewMant>/Realizomantenimiento"
 																		}],
-																		formatter: oController.formatCheck
+																	//	formatter: oController.formatCheck
 																	},
 																//	select: oController.capturaCheck
 																})
