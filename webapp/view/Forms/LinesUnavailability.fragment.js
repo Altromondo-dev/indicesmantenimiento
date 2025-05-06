@@ -459,7 +459,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.LinesUnavailability"
 																		}],
 																		formatter: oController.formatCheck
 																	},
-																	select: oController.capturaCheck
+																//	select: oController.capturaCheck
 																})
 															]
 														}),
