@@ -439,7 +439,8 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 								new sap.m.Label({
 									text: "{i18n>InicioIndisp}"
 								})
-							]
+							],
+							sortProperty: "InicioNove",
 						}),
 						new sap.m.Column({
 							header: [
@@ -547,6 +548,7 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 
 				}).bindItems({
 					path: "Mantenimiento>/Mantenimiento",
+					sorter: new sap.ui.model.Sorter("InicioNove", false),
 					template: new sap.m.ColumnListItem("onCells", {
 						/*	visible: {
 							parts: [{ path:"Mantenimiento>Estado" }],
