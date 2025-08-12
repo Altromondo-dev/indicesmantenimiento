@@ -1251,7 +1251,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																	text: "{SubMotivos>DescripSubMotivo}"
 																})
 															},
-															 selectedKey: "{NewMant>/SubMotivo}"
+															 selectedKey: "{NewMant>/Submotivo}"
 														})
 													]
 												}),
