@@ -29,7 +29,10 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 						type: sap.m.ButtonType.Emphasized,
 						text: "{i18n>ExportExcel}",
 						press: [oController.exportToExcel, oController]
-					}).addStyleClass("sapUiTinyMarginEnd")
+					}).addStyleClass("sapUiTinyMarginEnd"),
+					new sap.m.Text({
+						text:"V{version>/version}"
+					})
 					/*new sap.m.Button({
 						icon: "sap-icon://documents",
 						type: sap.m.ButtonType.Emphasized,

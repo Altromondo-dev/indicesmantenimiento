@@ -42,9 +42,13 @@ sap.ui.define([
 			return appModulePath;
 
 		},
+		getVersion: function () {
+			const sVersion = this.getOwnerComponent().getManifestEntry("/sap.app/applicationVersion/version");
+			ModelHelper.getModel("version", this.getView()).setData({ version: sVersion });
+		},
 
 		onInit: function () {
-
+			this.getVersion()
 			// cdr migracion
 			var cUrl = this.getBaseURL();
 
@@ -1045,7 +1049,7 @@ sap.ui.define([
 			if (mantenimiento.Recierre && (mantenimiento.Finmtto === null || mantenimiento.Finmtto === undefined || mantenimiento.Finmtto === "")) {
 				mantenimiento.Finmtto = mantenimiento.Iniciomtto;
 			}
-			
+
 
 
 			if (mantenimiento.Motivomtto) {
@@ -1084,19 +1088,19 @@ sap.ui.define([
 			if (!oModel) {
 				return "Modelo no disponible";
 			}
-		
+
 			var aCausas = oModel.getProperty("/Causas");
 			if (!Array.isArray(aCausas) || aCausas.length === 0) {
 				return "No hay causas disponibles";
 			}
-		
+
 			var oCausa = aCausas.find(function (item) {
 				return item.Idcausa === id;
 			});
-		
+
 			return oCausa ? oCausa.Descrip : "Descripción no encontrada";
 		},
-		
+
 		getMotivoDescripcionPorId: function (id) {
 			var oModel = ModelHelper.getModel("MotivosFalla");
 			var aMotivos = oModel.getProperty("/MotivosFalla");
