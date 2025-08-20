@@ -16,9 +16,9 @@ sap.ui.define([
 			try {
 				const oData = await new Promise((resolve, reject) => {
 					odataModel.read("/NovedadesServicioSet", {
-						// urlParameters: {
-						// 	"$expand": "ConsecuentesSet"
-						// },
+						urlParameters: {
+							"$expand": "ComentariosSet,ENSRegXNS_NAV,PruebasXNS_nav,SenialXNS_nav"
+						},
 						filters: filters,
 						success: function (data) {
 							resolve(data);

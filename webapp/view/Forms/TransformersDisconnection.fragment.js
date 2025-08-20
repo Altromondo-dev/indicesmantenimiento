@@ -832,38 +832,38 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																						new sap.m.Text({
 																							text: "{SignalsListJsonModel>Senializacion}"
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Rrpi',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																						new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Bz',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Pitr',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Pito',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Pit1',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																						new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Pili',
 																								formatter: oController.formatBooleanValues
 																							}
@@ -878,62 +878,62 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																								path: 'SignalsListJsonModel>Km'
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Fn',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Fr',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Fs',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																						new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Ft',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Tx',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Rx',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>T2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Ts2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Li',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Rr',
 																								formatter: oController.formatBooleanValues
 																							}
@@ -946,62 +946,62 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																							text: '{SignalsListJsonModel>Km2}'
 
 																						}),
-																						new sap.m.Text({
-																							text: {
+																						new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Fn2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Fr2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Fs2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Ft2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Tx2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Rx2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>T22',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Ts2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Li2',
 																								formatter: oController.formatBooleanValues
 																							}
 																						}),
-																						new sap.m.Text({
-																							text: {
+																							new sap.m.CheckBox({
+																							selected: {
 																								path: 'SignalsListJsonModel>Rr2',
 																								formatter: oController.formatBooleanValues
 																							}

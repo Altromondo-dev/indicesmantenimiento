@@ -377,7 +377,6 @@ sap.ui.define([
 			//console.log(Regiones);
 			Regiones.unshift({
 				Name1: "Seleccione Región",
-
 			});
 			var oModel = new sap.ui.model.json.JSONModel();
 			oModel.setData({
