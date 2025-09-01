@@ -1057,7 +1057,10 @@ sap.ui.define([
 
 			if (mantenimiento.Idcausa) {
 				mantenimiento.DescCausa = this.getDescripcionPorId(mantenimiento.Idcausa)
+			} else {
+				mantenimiento.DescCausa = ""
 			}
+
 			if (mantenimiento.Motivomtto != "" && mantenimiento.Idcausa != "") {
 				mantenimiento.Estado = "GNI";
 			} else {

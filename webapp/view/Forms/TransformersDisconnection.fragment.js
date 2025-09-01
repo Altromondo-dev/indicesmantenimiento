@@ -574,10 +574,10 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																	}),
 																	enabled: false,
 																	value: {
-																		path: "{CommentsFormJsonModel>/HoraIni}",
+																		path: "CommentsFormJsonModel>/HoraIni",
 																		formatter: oController.formatDate
 																	}
-																}).addStyleClass("displayA"),
+																}),
 
 																new sap.m.Label({
 																	text: "Fin Indisp. por Mantenimiento",
@@ -592,7 +592,7 @@ sap.ui.jsfragment("transener.indiceMantenimiento.view.Forms.TransformersDisconne
 																	}),
 																	enabled: false,
 																	value: {
-																		path: "{CommentsFormJsonModel>/HoraFin}",
+																		path: "CommentsFormJsonModel>/HoraFin",
 																		formatter: oController.formatDate
 																	}
 																}),
