@@ -793,7 +793,7 @@ sap.ui.define([
 
 			OrdenesService.loadOrdenes(Mantenimiento.Empresa, Mantenimiento.Region);
 			LicenciaService.loadList(Mantenimiento.Empresa, Mantenimiento.IdNovedad)
-			this.setNavigationPropertiesData(Mantenimiento)
+			this.setNavigationPropertiesData(Mantenimiento.IdNovedad)
 
 
 			if (Mantenimiento.Cantidadtorrescaidas > 0) {
@@ -911,50 +911,59 @@ sap.ui.define([
 			this.dialog.open();
 
 		},
-		setNavigationPropertiesData: function (oSelectedNovedad) {
+	setNavigationPropertiesData: async function (idNovedad) {
+    sap.ui.core.BusyIndicator.show(0);
+    try {
+        const oResp = await NovedadesServices.loadNovedad(undefined, { expand: true });
+        const aNovedades =
+            Array.isArray(oResp?.results) ? oResp.results :
+            Array.isArray(oResp?.d?.results) ? oResp.d.results :
+            Array.isArray(oResp) ? oResp : [];
 
-			if (oSelectedNovedad?.InformeCammesaSet?.results?.length) {
-				let oInforme = oSelectedNovedad.InformeCammesaSet.results[0];
+        const oSelectedNovedad = aNovedades.find(n => String(n.IdNovedad) === String(idNovedad));
+        if (!oSelectedNovedad) { return; }
 
-				oInforme.Autoriza = oInforme.Autoriza === "S";
-				oInforme.InformaCammesa = oInforme.InformaCammesa === "S";
+        const firstOf = (nav) => Array.isArray(nav?.results) ? nav.results[0] : (Array.isArray(nav) ? nav[0] : nav);
+        const arrOf   = (nav) => Array.isArray(nav?.results) ? nav.results   : (Array.isArray(nav) ? nav : []);
+        const toBool  = (v) => v === "S" || v === true;
 
-				ModelHelper.getModel("CammesaFormJsonModel").setData(oInforme);
-			}
+        const oInforme = firstOf(oSelectedNovedad.InformeCammesaSet) || {};
+        oInforme.Autoriza = toBool(oInforme.Autoriza);
+        oInforme.InformaCammesa = toBool(oInforme.InformaCammesa);
+
+        const aENS = arrOf(oSelectedNovedad.ENSRegXNS_NAV).map(e => ({
+            ...e,
+            ENSRow: (Number(e.Corte || 0) / 60) * Number(e.Potencia || 0)
+        }));
+
+        ModelHelper.getModel("CammesaFormJsonModel").setData(oInforme);
+        ModelHelper.getModel("CommentsFormJsonModel").setData(firstOf(oSelectedNovedad.ComentariosSet) || {});
+        ModelHelper.getModel("ConsequentListJsonModel").setData({ Consequents: arrOf(oSelectedNovedad.ConsecuentesSet) });
+        ModelHelper.getModel("PruebasListJsonModel").setData({ Pruebas: arrOf(oSelectedNovedad.PruebasXNS_nav) });
+        ModelHelper.getModel("SignalsListJsonModel").setData({ Signals: arrOf(oSelectedNovedad.SenialXNS_nav) });
+        ModelHelper.getModel("ENSListJsonModel").setData({ ENSRegisters: aENS });
+        ModelHelper.getModel("NovedadesFormJsonModel").setData(oSelectedNovedad);
+
+        const consecuenteModel = ModelHelper.getModel("ConsecuentesFormJsonModel");
+        const novedadesModel   = ModelHelper.getModel("NovedadesFormJsonModel");
+        const cammesaModel     = ModelHelper.getModel("CammesaFormJsonModel");
+        consecuenteModel.setProperty("/Tplnr", novedadesModel.getProperty("/Tplnr"));
+        consecuenteModel.setProperty("/InicioNove", novedadesModel.getProperty("/InicioNove"));
+        consecuenteModel.setProperty("/EntIndis", novedadesModel.getProperty("/EntIndis"));
+        consecuenteModel.setProperty("/InformaCammesa", !!cammesaModel.getProperty("/InformaCammesa"));
+        consecuenteModel.setProperty("/FechaHora", cammesaModel.getProperty("/FechaHora"));
+
+        this.addConsecuente = true;
+    } catch (e) {
+        jQuery.sap.log.error("setNavigationPropertiesData", e);
+        sap.m.MessageBox.error("No se pudieron cargar los datos de la novedad.");
+    } finally {
+        sap.ui.core.BusyIndicator.hide();
+    }
+},
 
 
-			if (oSelectedNovedad?.ComentariosSet?.results?.length > 0) {
-				ModelHelper.getModel("CommentsFormJsonModel").setData(oSelectedNovedad.ComentariosSet.results[0]);
-			}
-			if (oSelectedNovedad?.ENSRegXNS_NAV?.results?.length > 0) {
-				oSelectedNovedad.ENSRegXNS_NAV.results.map(function (element) {
-					element.ENSRow = (element.Corte / 60) * element.Potencia;
-				});
-			}
-			ModelHelper.getModel("NovedadesFormJsonModel").setData(oSelectedNovedad);
-			ModelHelper.getModel("ConsequentListJsonModel").setData({
-				Consequents: oSelectedNovedad.ConsecuentesSet.results
-			});
-			ModelHelper.getModel("PruebasListJsonModel").setData({
-				Pruebas: oSelectedNovedad.PruebasXNS_nav.results
-			});
-			ModelHelper.getModel("SignalsListJsonModel").setData({
-				Signals: oSelectedNovedad.SenialXNS_nav.results
-			});
-			ModelHelper.getModel("ENSListJsonModel").setData({
-				ENSRegisters: oSelectedNovedad.ENSRegXNS_NAV.results
-			});
 
-			var consecuenteModel = ModelHelper.getModel("ConsecuentesFormJsonModel");
-			var novedadesModel = ModelHelper.getModel("NovedadesFormJsonModel");
-			consecuenteModel.setProperty("/Tplnr", novedadesModel.getProperty("/Tplnr"));
-			consecuenteModel.setProperty("/InicioNove", novedadesModel.getProperty("/InicioNove"));
-			consecuenteModel.setProperty("/EntIndis", novedadesModel.getProperty("/EntIndis"));
-			var cammesaModel = ModelHelper.getModel("CammesaFormJsonModel");
-			consecuenteModel.setProperty("/InformaCammesa", cammesaModel.getProperty("/InformaCammesa"));
-			consecuenteModel.setProperty("/FechaHora", cammesaModel.getProperty("/FechaHora"));
-			this.addConsecuente = true;
-		},
 		enabledEmpresa: function (e) {
 			//this.getView().getModel("EnabledEmpresaModel").setProperty("/EnabledEmpresa", false);
 			if (e == 300) {
