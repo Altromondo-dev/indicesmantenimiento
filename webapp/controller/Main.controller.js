@@ -1006,11 +1006,27 @@ sap.ui.define([
 		},
 
 		onSaveChanges: async function () {
-
 			var mantenimiento = this.dialog.getModel("NewMant").getData();
 			var that = this;
 			let oBusyDialog = that.crearDialogoBusy();
 			that.abrirDialogoBusy(oBusyDialog);
+
+			// FECHA (correcta)
+			const fecha = new Date(mantenimiento.IniciomttoFecha);
+
+			// HORA (1970 pero con la hora correcta que querés)
+			const hora = new Date(mantenimiento.IniciomttoHora);
+
+			// Combinar: copiar horas de "hora" sobre "fecha"
+			fecha.setHours(
+				hora.getHours(),
+				hora.getMinutes(),
+				0,
+				0
+			);
+
+			// Guardar resultado final
+			const dIniciomttoFecha = fecha;
 
 			//delete nav properties
 			delete (mantenimiento.__metadata);
@@ -1081,6 +1097,15 @@ sap.ui.define([
 			// 	jQuery.proxy(this.onErrorCallback, this));
 			//jQuery.proxy(this.onSuccessUpdateCallback, this),
 			// jQuery.proxy(this.onErrorCallback, this));
+
+			//Nuevo cambio
+			var descTipo = this.getTipoEquipo(mantenimiento.CodTipo);
+			if (descTipo.startsWith("L")) {
+				if (!mantenimiento.GenIndisponibilidad) {
+					mantenimiento.Iniciomtto = dIniciomttoFecha;
+					mantenimiento.Finmtto = dIniciomttoFecha;
+				}
+			}
 			try {
 				await NovedadesServices.updateNovedad(mantenimiento);
 				that.cerrarDialogoBusy(oBusyDialog);
