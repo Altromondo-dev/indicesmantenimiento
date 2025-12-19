@@ -377,6 +377,8 @@ sap.ui.jsview("transener.indiceMantenimiento.view.Main", {
 				new sap.m.Table({
 					id: oController.createId("oIndiceTable"),
 					sticky: [sap.m.Sticky.ColumnHeaders],
+					growing: true,
+					growingThreshold: 100,
 					columns: [
 						new sap.m.Column({
 							header: [

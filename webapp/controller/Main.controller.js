@@ -551,17 +551,45 @@ sap.ui.define([
 
 		LoadNovedadesModel: function () {
 			let that = this;
+			
+			// Filtro de Empresa (siempre necesario)
+			var empresaFilter = new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, this.society);
+			
+			// Obtener todos los filtros adicionales de getFilters()
+			// getFilters() ya incluye InicioNove y todos los demás filtros
+			var additionalFilters = this.getFilters();
+			
 			var filters = [];
-			let arregloPromesas = [];
-			let oBusyDialog = that.crearDialogoBusy();
-			let oTable = that.getView().byId("oIndiceTable");
-			filters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, this.society));
+			
+			if (additionalFilters.length > 0 && additionalFilters[0]) {
+				// Extraer los filtros individuales del filtro AND adicional
+				var additionalFilter = additionalFilters[0];
+				var allFilters = [empresaFilter];
+				
+				// Si el filtro adicional es un filtro AND, extraer sus filtros individuales
+				if (additionalFilter.aFilters && additionalFilter.aFilters.length > 0) {
+					allFilters = allFilters.concat(additionalFilter.aFilters);
+				} else {
+					// Si es un filtro simple, agregarlo directamente
+					allFilters.push(additionalFilter);
+				}
+				
+				// Crear un solo filtro AND con todos los filtros (sin anidación)
+				var combinedFilter = new sap.ui.model.Filter({
+					filters: allFilters,
+					and: true
+				});
+				filters = [combinedFilter];
+			} else {
+				// Si no hay filtros adicionales, solo usar el filtro de Empresa
+				filters.push(empresaFilter);
+			}
+			
 			NovedadesServices.LoadNovedades(filters).then(function (data) {
 				that.cargarMantenimiento(data);
 			}).catch(function (error) {
 				console.log(error);
 			});
-
 		},
 
 		cargarMantenimiento: function (data) {
@@ -619,7 +647,14 @@ sap.ui.define([
 
 			//this.onSearch();
 			//this.fechaInitCambio();
-			this.countEvent();
+
+
+			 // NO llamar a countEvent() aquí, solo actualizar el total (entra en loop infinito)
+			 var oTable = this.getView().byId("oIndiceTable");
+			 var total = Mantenimiento.length;
+			 this.getView().getModel("Mantenimiento").setProperty("/Total", total);
+			 
+			 // countEvent() solo se llama cuando es necesario (después de guardar)
 
 		},
 		onSuccessCallback: function (data) {
@@ -1352,85 +1387,134 @@ sap.ui.define([
 			}
 			this.dialogAdditionalFilters.open();
 		},
+		
 		onSearch: async function () {
-			var filters = this.getFilters();
-			//this.loadNovedadesModel(filters);
-			this.getView().byId("oIndiceTable").getBinding("items").filter(filters);
-			var eee = this.getView().byId("oIndiceTable").getBinding("items").filter(filters).iLength;
-			this.getView().getModel("Mantenimiento").setProperty("/Total", eee);
-
+			// Recargar desde el servidor con todos los filtros (incluyendo los de getFilters)
+			await this.LoadNovedadesModel();
+			
+			// Los filtros ya se aplicaron en el servidor, no necesitamos aplicarlos localmente
+			// Solo actualizar el total basado en los resultados que ya vienen filtrados
+			var oTable = this.getView().byId("oIndiceTable");
+			// Limpiar cualquier filtro local previo ya que ahora todo viene filtrado del servidor
+			oTable.getBinding("items").filter([]);
+			
+			// Actualizar el total basado en los resultados filtrados del servidor
+			var total = oTable.getBinding("items").getLength();
+			this.getView().getModel("Mantenimiento").setProperty("/Total", total);
 		},
 
 		getFilters: function () {
 			var filters = [];
-			var data = this.getView().getModel("Filters").getData();
-			if (data.onlyGNI) {
+			var oFiltersModel = this.getView().getModel("Filters");
+			
+			// Validar que el modelo exista
+			if (!oFiltersModel) {
+				return [];
+			}
+			
+			var data = oFiltersModel.getData();
+			if (!data) {
+				return [];
+			}
+			
+			// Filtros de estado y propiedades booleanas
+			// Solo aplicar filtro si está en true, si no está seleccionado traer todos
+			if (data.onlyGNI === true) {
 				filters.push(new sap.ui.model.Filter("Estado", sap.ui.model.FilterOperator.EQ, "GNI"));
 			}
-			if (data.indMant) {
+			if (data.indMant === true) {
 				filters.push(new sap.ui.model.Filter("GenIndisponibilidad", sap.ui.model.FilterOperator.EQ, data.indMant));
 			}
-			if (data.Penalizacammesa) {
-				filters.push(new sap.ui.model.Filter("Penalizacammesa", sap.ui.model.FilterOperator.EQ, data.Penalizacammesa));
+			if (data.Penalizacammesa === true) {
+				filters.push(new sap.ui.model.Filter("Penalizacammesa", sap.ui.model.FilterOperator.EQ, "S"));
 			}
-			if (data.Fallalat) {
-				filters.push(new sap.ui.model.Filter("Fallalat", sap.ui.model.FilterOperator.EQ, data.Fallalat));
+			if (data.Fallalat === true) {
+				filters.push(new sap.ui.model.Filter("Fallalat", sap.ui.model.FilterOperator.EQ, "S"));
 			}
+			
+			// IMPORTANTE: Crear copias de las fechas para no mutar el modelo original
 			if (data.InicioNoveFrom && data.InicioNoveTo) {
-				filters.push(new sap.ui.model.Filter("InicioNove", sap.ui.model.FilterOperator.BT, data.InicioNoveFrom, data.InicioNoveTo));
+				var inicioFromCopy = new Date(data.InicioNoveFrom);
+				var inicioToCopy = new Date(data.InicioNoveTo);
+				filters.push(new sap.ui.model.Filter("InicioNove", sap.ui.model.FilterOperator.BT, inicioFromCopy, inicioToCopy));
 			} else {
 				if (data.InicioNoveFrom) {
-					filters.push(new sap.ui.model.Filter("InicioNove", sap.ui.model.FilterOperator.GE, data.InicioNoveFrom));
+					// Solo fecha desde: establecer fecha hasta por defecto muy futura para usar BT
+					var inicioFromCopy = new Date(data.InicioNoveFrom);
+					var inicioToCopy = new Date(2099, 11, 31); // 31 de diciembre de 2099
+					filters.push(new sap.ui.model.Filter("InicioNove", sap.ui.model.FilterOperator.BT, inicioFromCopy, inicioToCopy));
 				}
-
 				if (data.InicioNoveTo) {
-					filters.push(new sap.ui.model.Filter("InicioNove", sap.ui.model.FilterOperator.LE, data.InicioNoveTo));
+					// Solo fecha hasta: establecer fecha inicio por defecto muy antigua para usar BT
+					var inicioFromCopy = new Date(1900, 0, 1); // 1 de enero de 1900
+					var inicioToCopy = new Date(data.InicioNoveTo);
+					filters.push(new sap.ui.model.Filter("InicioNove", sap.ui.model.FilterOperator.BT, inicioFromCopy, inicioToCopy));
 				}
 			}
+			
+			// Filtros de fechas de mantenimiento (EntIndis)
+			// IMPORTANTE: Crear copias de las fechas para no mutar el modelo original
 			if (data.IniciomttoFrom && data.IniciomttoTo) {
-				filters.push(new sap.ui.model.Filter("EntIndis", sap.ui.model.FilterOperator.BT, data.IniciomttoFrom, data.IniciomttoTo));
+				var indisFromCopy = new Date(data.IniciomttoFrom);
+				var indisToCopy = new Date(data.IniciomttoTo);
+				filters.push(new sap.ui.model.Filter("EntIndis", sap.ui.model.FilterOperator.BT, indisFromCopy, indisToCopy));
 			} else {
 				if (data.IniciomttoFrom) {
-					filters.push(new sap.ui.model.Filter("EntIndis", sap.ui.model.FilterOperator.GE, data.IniciomttoFrom));
+					// Solo fecha desde: establecer fecha hasta por defecto muy futura para usar BT
+					var indisFromCopy = new Date(data.IniciomttoFrom);
+					var indisToCopy = new Date(2099, 11, 31); // 31 de diciembre de 2099
+					filters.push(new sap.ui.model.Filter("EntIndis", sap.ui.model.FilterOperator.BT, indisFromCopy, indisToCopy));
 				}
 				if (data.IniciomttoTo) {
-					filters.push(new sap.ui.model.Filter("EntIndis", sap.ui.model.FilterOperator.LE, data.IniciomttoTo));
+					// Solo fecha hasta: establecer fecha inicio por defecto muy antigua para usar BT
+					var indisFromCopy = new Date(1900, 0, 1); // 1 de enero de 1900
+					var indisToCopy = new Date(data.IniciomttoTo);
+					filters.push(new sap.ui.model.Filter("EntIndis", sap.ui.model.FilterOperator.BT, indisFromCopy, indisToCopy));
 				}
-
 			}
+			
+			// Filtros de fechas de fin de mantenimiento (EntDispo)
+			// IMPORTANTE: Crear copias de las fechas para no mutar el modelo original
 			if (data.FinmttoFrom && data.FinmttoTo) {
-				filters.push(new sap.ui.model.Filter("EntDispo", sap.ui.model.FilterOperator.BT, data.FinmttoFrom, data.FinmttoTo));
+				// Crear copias para no mutar el modelo
+				var finFromCopy = new Date(data.FinmttoFrom);
+				var finToCopy = new Date(data.FinmttoTo);
+				finFromCopy.setHours(23, 59, 59, 999);
+				finToCopy.setHours(23, 59, 59, 999);
+				filters.push(new sap.ui.model.Filter("EntDispo", sap.ui.model.FilterOperator.BT, finFromCopy, finToCopy));
 			} else {
 				if (data.FinmttoFrom) {
-					data.FinmttoFrom.setHours(23, 59, 59);
-					filters.push(new sap.ui.model.Filter("EntDispo", sap.ui.model.FilterOperator.GE, data.FinmttoFrom));
+					// Solo fecha desde: establecer fecha hasta por defecto muy futura para usar BT
+					var finFromCopy = new Date(data.FinmttoFrom);
+					var finToCopy = new Date(2099, 11, 31); // 31 de diciembre de 2099
+					finFromCopy.setHours(23, 59, 59, 999);
+					finToCopy.setHours(23, 59, 59, 999);
+					filters.push(new sap.ui.model.Filter("EntDispo", sap.ui.model.FilterOperator.BT, finFromCopy, finToCopy));
 				}
 				if (data.FinmttoTo) {
-					data.FinmttoTo.setHours(23, 59, 59);
-					filters.push(new sap.ui.model.Filter("EntDispo", sap.ui.model.FilterOperator.LE, data.FinmttoTo));
+					// Solo fecha hasta: establecer fecha inicio por defecto muy antigua para usar BT
+					var finFromCopy = new Date(1900, 0, 1); // 1 de enero de 1900
+					var finToCopy = new Date(data.FinmttoTo);
+					finFromCopy.setHours(23, 59, 59, 999);
+					finToCopy.setHours(23, 59, 59, 999);
+					filters.push(new sap.ui.model.Filter("EntDispo", sap.ui.model.FilterOperator.BT, finFromCopy, finToCopy));
 				}
-
 			}
 
-			//if (data.Finmtto) {
-			//Incluir la hora 23:59:59 para que incluir el dia
-			//data.Finmtto.setHours(23, 59, 59);
-			//filters.push(new sap.ui.model.Filter("EntDispo", sap.ui.model.FilterOperator.LE, data.Finmtto));
-			//}
-
+			// Filtros de causa y motivo
 			if (data.Causamtto) {
 				filters.push(new sap.ui.model.Filter("Idcausa", sap.ui.model.FilterOperator.EQ, data.Causamtto));
 			}
-			//comentario de comentario
 			if (data.Motivomtto) {
 				filters.push(new sap.ui.model.Filter("Motivomtto", sap.ui.model.FilterOperator.EQ, data.Motivomtto));
 			}
 
+			// Filtro de grupo de equipo
 			if (data.GrEquipo) {
 				this.getFilterTipoEquipo(data.GrEquipo, filters);
 			}
 
-			//Filtros adicionales
+			// Filtros adicionales
 			if (data.TEquipo) {
 				filters.push(new sap.ui.model.Filter("CodTipo", sap.ui.model.FilterOperator.EQ, data.TEquipo));
 			}
@@ -1458,12 +1542,18 @@ sap.ui.define([
 			if (data.Forzada) {
 				filters.push(this.getFilterForzada());
 			}
-			//console.log(filters);
+			
+			// Si no hay filtros, retornar array vacío
+			if (filters.length === 0) {
+				return [];
+			}
+			
+			// Crear filtro AND con todos los filtros
 			var andFilter = new sap.ui.model.Filter({
 				filters: filters,
 				and: true
 			});
-			//this.exportToExcel(andFilter);
+			
 			return [andFilter];
 		},
 
@@ -1688,9 +1778,21 @@ sap.ui.define([
 			if (!oModel) {
 				oModel = new sap.ui.model.json.JSONModel();
 				this.getView().setModel(oModel, name);
+				
+				// Inicializar el modelo Filters con fechas por defecto
+				if (name === "Filters") {
+					var dateFrom = new Date();
+					dateFrom.setMonth(dateFrom.getMonth() - 1);
+					var dateTo = new Date();
+					oModel.setData({
+						InicioNoveFrom: dateFrom,
+						InicioNoveTo: dateTo
+					});
+				}
 			}
 			return oModel;
 		},
+
 		openFiles: function () {
 
 		},
